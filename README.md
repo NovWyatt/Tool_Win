@@ -5,6 +5,46 @@ Bộ công cụ Windows của Wyatt (chẩn đoán, sửa lỗi, tối ưu, văn
 
 ![Giao diện trạm: trang công cụ Kiểm tra và sửa lỗi Wi-Fi](docs/screenshot.png)
 
+## Tải nhanh từng công cụ lẻ (nhẹ vài chục KB, không cần tải cả bộ)
+
+Tất cả **20 công cụ** đều chạy độc lập không phụ thuộc `hub\`. Mỗi lần phát hành, GitHub Actions tự đóng gói từng công cụ ra file `<mã>.zip` lẻ + gói lõi nhẹ `TramTool-Core.zip` (~1–2 MB) kèm `SHA256SUMS.txt` tại [Latest Release](https://github.com/NovWyatt/Tool_Win/releases/latest).
+
+**Cách 1 — Chạy 1 dòng PowerShell (tự tải, kiểm tra SHA-256, gỡ chặn SmartScreen và mở ngay):**
+
+```powershell
+# Hiện menu chọn trong 20 công cụ (hoặc chọn 0 để tải TramTool-Core):
+irm https://raw.githubusercontent.com/NovWyatt/Tool_Win/main/get.ps1 | iex
+
+# Tải thẳng 1 công cụ cụ thể (ví dụ: sua-may-in, wifi-fix, may-in-lan, core):
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/NovWyatt/Tool_Win/main/get.ps1))) sua-may-in -Run
+```
+
+**Cách 2 — Bấm tải trực tiếp file `.zip` (giải nén rồi bấm file `.bat` bên trong):**
+
+| Công cụ | Tải lẻ (`.zip`) | Ghi chú |
+|---|---|---|
+| **Trạm Tool Core** (giao diện web + đủ 20 công cụ sạch) | [TramTool-Core.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/TramTool-Core.zip) | ~1–2 MB, không kèm `.venv`/model |
+| Sửa lỗi máy in nhanh (USB, Canon CAPT, TCP/IP, LAN) | [sua-may-in.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/sua-may-in.zip) | Mở `SUA_LOI_MAY_IN.bat` |
+| Máy in mạng LAN và thư mục chia sẻ | [may-in-lan.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/may-in-lan.zip) | Mở `MAY_IN_LAN.bat` |
+| Kiểm tra và sửa lỗi Wi-Fi | [wifi-fix.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/wifi-fix.zip) | Mở `KET_NOI_WIFI.bat` |
+| Sửa lỗi Windows (DISM, SFC, mạng, Update) | [fix-win.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/fix-win.zip) | Mở `SUA_LOI_WINDOWS.bat` |
+| CheckWinFix (chẩn đoán phần cứng, WHEA, sụp nguồn) | [checkwinfix.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/checkwinfix.zip) | Mở `ThuThapThongTin.bat` |
+| Dọn ổ C an toàn | [don-o-c.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/don-o-c.zip) | Mở `DON_O_C.bat` |
+| Tối ưu Windows | [toi-uu.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/toi-uu.zip) | Mở `TOI_UU.bat` |
+| Gỡ sạch và cài Office theo mẫu | [office.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/office.zip) | Mở `OFFICE.bat` |
+| MyExcel VietQR | [myexcelfix.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/myexcelfix.zip) | Mở `CheckMyExcel_VietQR.bat` |
+| Giờ máy và chữ ký số (USB token) | [gio-chu-ky-so.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/gio-chu-ky-so.zip) | Mở `GIO_VA_CHU_KY_SO.bat` |
+| Đồng bộ phiên Claude | [claude-dong-bo.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/claude-dong-bo.zip) | Mở `DONG_BO_CLAUDE.bat` |
+| Gói tiếng Việt (bộ gõ, font VNI/TCVN3) | [tieng-viet.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/tieng-viet.zip) | Mở `TIENG_VIET.bat` |
+| Bộ ứng dụng văn phòng (winget) | [bo-ung-dung.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/bo-ung-dung.zip) | Mở `BO_UNG_DUNG.bat` |
+| File thẻ xe `.nt` (ITS Pro) | [the-xe-nt.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/the-xe-nt.zip) | Mở `THE_XE.bat` |
+| Chuyển dữ liệu khi cài lại Windows | [new-windows.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/new-windows.zip) | Mở `1_XUAT_DU_LIEU.bat` |
+| BitLocker và khoá khôi phục | [bitlocker.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/bitlocker.zip) | Mở `BITLOCKER.bat` |
+| Đăng xuất GitHub trên máy | [github-logout.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/github-logout.zip) | Mở `logout-github-local.bat` |
+| Bản vẽ DWG sang PDF (mã nguồn + cài đặt) | [dwg2pdf.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/dwg2pdf.zip) | Cần Python (tự cài `.venv`) |
+| Khôi phục `.mdf` sang `.sql` (mã nguồn + cài đặt) | [mdf2sql.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/mdf2sql.zip) | Cần Python + ODBC/LocalDB |
+| Ghi âm sang Word (mã nguồn + cài đặt) | [ghi-am-sang-word.zip](https://github.com/NovWyatt/Tool_Win/releases/latest/download/ghi-am-sang-word.zip) | Cần GPU NVIDIA, tự tải model khi cài |
+
 ## Bản portable (không cần cài)
 
 Gửi cho máy khác file **`TramTool-Portable-<phiên bản>-<ngày>.zip`**: giải nén ở đâu cũng được (ổ D, USB), bấm đúp
@@ -96,6 +136,7 @@ driver...): trạm kiểm tra khi mở trang công cụ và có nút **Cài** ch
 | `tools\fix-win` | Sửa lỗi Windows | DISM rồi SFC, đặt lại mạng, đặt lại tường lửa (có sao lưu), quét và sửa ổ đĩa, kiểm tra RAM, đặt lại Windows Update. |
 | `tools\wifi-fix` | Kiểm tra và sửa lỗi Wi-Fi | `KET_NOI_WIFI.bat`: sửa lỗi "Can't connect to this network" khi vào mạng mới, xem vì sao Wi-Fi không kết nối (nhật ký 7 ngày), mở trang driver. Menu cũ: đặt lại IP, DNS, Winsock. |
 | `tools\may-in-lan` | Máy in mạng LAN và thư mục chia sẻ | Chẩn đoán in, chia sẻ, SMB; sửa hàng đợi kẹt, máy in trùng, lỗi 0x0000011B, 0x00000709, 0x00000BCB; thêm máy in bằng IP, gắn ổ mạng; có hoàn tác. |
+| `tools\sua-may-in` | Sửa lỗi máy in nhanh (USB, Canon CAPT, TCP/IP, LAN) | Hướng dẫn an toàn 6 bước: nhận diện thiết bị USB/PnP, kiểm tra TCP 9100/631 và tắt SNMP ảo, bật Spooler từ Disabled, gỡ Offline/Paused, xóa hàng đợi theo máy in, gộp bản Copy có hoàn tác, reset USB Port có sao lưu `.reg` và in trang thử. |
 | `tools\don-o-c` | Dọn ổ C an toàn | Xem ổ C đầy vì đâu; dọn file tạm cũ, bộ nhớ đệm trình duyệt, file tải về của Windows Update, WinSxS. Xem trước rồi mới xoá, không đụng dữ liệu cá nhân, thùng rác. |
 | `tools\toi-uu` | Tối ưu Windows | Một nút Kiểm tra xem cả dịch vụ nền (DiagTrack, Windows Insider, SysMain, Tối ưu ổ đĩa) lẫn đồng hồ hệ thống (Dynamic Tick, HPET trong BCD), trạm gợi ý nút sửa; tắt dịch vụ có lưu kiểu khởi động cũ để bật lại đúng, đồng hồ trả về mặc định được. |
 | `tools\office` | Gỡ sạch và cài Office theo mẫu | Gỡ mọi bản Office (Click-to-Run, MSI, Microsoft Store, phần sót, khoá cũ), sao lưu mẫu Word, macro, chữ ký; cài theo bộ cài mẫu ODT của bạn, kiểm tra và kích hoạt. Khoá trong mẫu không bao giờ hiện ra. |

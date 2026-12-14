@@ -102,6 +102,9 @@ tools/dwg2pdf/bin/
 node_modules/
 
 # --- gói đóng sẵn, file tạm ---
+release-out/
+Backup_Port_*.reg
+SuaMayIn_*.txt
 *.zip
 *.7z
 *.rar

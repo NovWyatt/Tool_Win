@@ -1,0 +1,105 @@
+{
+  "$schema": "../../hub/schema/tool.schema.json",
+  "id": "sua-may-in",
+  "name": "Sửa lỗi máy in nhanh (USB, Canon, TCP/IP, LAN)",
+  "version": "1.9",
+  "category": "sua-loi",
+  "icon": "print",
+  "audience": "all",
+  "summary": "Chẩn đoán và sửa từng bước máy in USB (đặc biệt Canon LBP/CAPT), TCP/IP và LAN: mở khóa Offline/Paused, xóa hàng đợi kẹt, tắt SNMP ảo, gộp bản Copy và reset USB Port có sao lưu.",
+  "description": "Quy trình an toàn 6 bước cho máy in gắn trực tiếp (USB/Canon CAPT), máy in mạng TCP/IP và máy in chia sẻ LAN. Tự động chuyển Print Spooler khỏi trạng thái Disabled, gỡ cờ Use Printer Offline / Paused, kiểm tra cổng 9100/631 và tắt SNMP Status gây báo Offline ảo, xóa lệnh kẹt theo từng máy in, gộp bản (Copy N) có hoàn tác, sao lưu .reg trước khi reset USB Monitor Port và in trang thử xác nhận.",
+  "tags": ["máy in", "printer", "usb", "canon", "lbp2900", "capt", "offline", "paused", "snmp", "spooler", "copy 1", "in thử"],
+  "docs": "HUONG-DAN.md",
+  "actions": [
+    {
+      "id": "chan-doan",
+      "label": "Chẩn đoán nhanh tất cả máy in",
+      "file": "SuaLoiMayIn.ps1",
+      "fixedArgs": ["-Mode", "chan-doan"],
+      "admin": false,
+      "risk": "read-only",
+      "primary": true,
+      "duration": "Dưới 30 giây",
+      "description": "Chỉ đọc. Liệt kê toàn bộ máy in vật lý, trạng thái Print Spooler, cờ WorkOffline/Paused, số lệnh kẹt, kiểm tra cổng TCP/IP (9100/SNMP) hoặc SMB 445.",
+      "args": [
+        {
+          "id": "may-in",
+          "type": "text",
+          "flag": "-MayIn",
+          "label": "Lọc theo tên máy in (không bắt buộc)",
+          "placeholder": "Canon LBP2900"
+        }
+      ]
+    },
+    {
+      "id": "sua-tung-buoc",
+      "label": "Sửa lỗi máy in từng bước (6 bước)",
+      "file": "SuaLoiMayIn.ps1",
+      "fixedArgs": ["-Mode", "sua-tung-buoc"],
+      "admin": true,
+      "risk": "asks-before-change",
+      "duration": "1–3 phút",
+      "description": "Hỏi xác nhận trước từng bước: kết nối USB/TCP/LAN, mở Spooler & gỡ Offline/Paused, xóa hàng đợi kẹt, gộp bản Copy, sao lưu & reset USB Port, in trang thử.",
+      "changes": [
+        "Bật Print Spooler (chuyển Disabled sang Automatic nếu cần), gỡ cờ WorkOffline / Paused",
+        "Xóa lệnh in kẹt của máy in đã chọn (hoặc Hard Reset thư mục PRINTERS khi bạn xác nhận)",
+        "Tắt SNMP Status trên cổng TCP/IP nếu máy in báo Offline ảo",
+        "Gộp bản (Copy N) về tên gốc (giữ bản cũ để hoàn tác tới khi in thử OK)",
+        "Sao lưu .reg rồi xóa khóa USB Monitor Port (nếu bạn xác nhận 2 lần)"
+      ],
+      "args": [
+        {
+          "id": "may-in",
+          "type": "text",
+          "flag": "-MayIn",
+          "label": "Tên máy in mục tiêu (bỏ trống để chọn trong danh sách)",
+          "placeholder": "Canon LBP2900"
+        },
+        {
+          "id": "chay-thu",
+          "type": "bool",
+          "flag": "-ChayThu",
+          "label": "Chạy thử: chỉ kiểm tra, không thay đổi hệ thống"
+        }
+      ]
+    },
+    {
+      "id": "in-thu",
+      "label": "In trang thử (Print Test Page)",
+      "file": "SuaLoiMayIn.ps1",
+      "fixedArgs": ["-Mode", "in-thu"],
+      "admin": false,
+      "risk": "asks-before-change",
+      "duration": "Vài giây",
+      "description": "Gửi trực tiếp lệnh in trang thử nghiệm (PrintUIEntry /k) tới máy in đã chọn.",
+      "args": [
+        {
+          "id": "may-in",
+          "type": "text",
+          "flag": "-MayIn",
+          "label": "Tên máy in (bỏ trống để chọn)",
+          "placeholder": "Canon LBP2900"
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "label": "Mở trực tiếp (SUA_LOI_MAY_IN.bat)",
+      "file": "SUA_LOI_MAY_IN.bat",
+      "admin": true,
+      "risk": "asks-before-change",
+      "description": "Chạy thẳng trình hướng dẫn 6 bước trong cửa sổ riêng."
+    }
+  ],
+  "probes": [
+    { "type": "service", "name": "Spooler", "label": "Dịch vụ in (Print Spooler)", "default": "Automatic" }
+  ],
+  "outputs": [
+    { "label": "Nhật ký chẩn đoán & sửa máy in", "dir": "ket_qua", "glob": "SuaMayIn_*.txt" },
+    { "label": "Bản sao lưu USB Port (.reg)", "dir": "ket_qua", "glob": "Backup_Port_*.reg" }
+  ],
+  "pack": {
+    "name": "SuaMayIn",
+    "include": ["SUA_LOI_MAY_IN.bat", "SuaLoiMayIn.ps1", "HUONG-DAN.md"]
+  }
+}
